@@ -1,0 +1,75 @@
+{
+    "conversations": [
+        {
+            "email": "customer@example.com",
+            "first": "Customer",
+            "last": "Test",
+            "subject": "The login page does not keep the user name",
+            "mailbox": "Webship Support",
+            "message": "After a wrong password the form is empty again.",
+            "assignee": "developer@example.com",
+            "replies": [
+                {
+                    "by": "developer@example.com",
+                    "text": "Reproduced on the test site."
+                }
+            ],
+            "notes": [
+                {
+                    "by": "owner@example.com",
+                    "text": "The session cookie is set too late."
+                }
+            ],
+            "status": "active"
+        },
+        {
+            "email": "customer@example.com",
+            "first": "Customer",
+            "last": "Test",
+            "subject": "Exported reports have no date",
+            "mailbox": "Webship Support",
+            "message": "The CSV export has no date column."
+        },
+        {
+            "email": "customer@example.com",
+            "first": "Customer",
+            "last": "Test",
+            "subject": "Attachments larger than 2 MB fail",
+            "mailbox": "Webship Support",
+            "message": "A 3 MB file gives an error page.",
+            "assignee": "developer@example.com",
+            "replies": [
+                {
+                    "by": "developer@example.com",
+                    "text": "Fixed with a larger upload limit."
+                }
+            ],
+            "status": "closed"
+        },
+        {
+            "email": "customer@example.com",
+            "first": "Customer",
+            "last": "Test",
+            "subject": "The upload error page has no way back",
+            "mailbox": "Webship Support",
+            "message": "The error page has no link back to the form.",
+            "assignee": "owner@example.com",
+            "replies": [
+                {
+                    "by": "owner@example.com",
+                    "text": "Which browser do you use?"
+                }
+            ],
+            "status": "pending"
+        },
+        {
+            "email": "buyer@example.com",
+            "first": "Buyer",
+            "last": "Test",
+            "subject": "The release checklist of the site",
+            "mailbox": "Webship Sales",
+            "message": "The checklist for the next release.",
+            "assignee": "sales@example.com"
+        }
+    ]
+}
