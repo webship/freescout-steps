@@ -340,13 +340,21 @@ async function deleteConversation(world, conversation) {
  */
 async function startConversation(world, page, { mailboxId, to, subject, message, status, assignee }) {
   await page.goto(siteUrl(world, `/mailbox/${mailboxId}/new-ticket`));
+  // To looks the address up among the customers as it is typed: wait for the suggestion that holds it and pick it (Enter
+  // when the list offers none), and type it again when it did not land.
   const toField = page.locator('.select2-search__field, .select2-selection').first();
   await toField.waitFor({ timeout: budget(world) });
-  await toField.click();
-  await page.keyboard.type(to);
-  await page.waitForTimeout(600);
-  await page.keyboard.press('Enter');
-  const chosen = await waitForValue(() => page.$eval('select[name="to[]"]', (s) => [...s.selectedOptions].map((o) => o.value)), (v) => v.includes(to), 3000);
+  const chosenTo = () => page.$eval('select[name="to[]"]', (s) => [...s.selectedOptions].map((o) => o.value));
+  let chosen = { ok: false };
+  for (let attempt = 0; attempt < 3 && !chosen.ok; attempt++) {
+    await toField.click();
+    await page.keyboard.press('Control+A').catch(() => {});
+    await page.keyboard.type(to);
+    const option = page.locator('.select2-results__option', { hasText: to }).first();
+    const offered = await option.waitFor({ state: 'visible', timeout: budget(world) }).then(() => true).catch(() => false);
+    if (offered) await option.click(); else await page.keyboard.press('Enter');
+    chosen = await waitForValue(chosenTo, (v) => v.includes(to), 3000);
+  }
   if (!chosen.ok) throw new Error(`the address ${to} did not reach the To field`);
   await page.fill('input[name="subject"]', subject);
   // The form's Status (the mailbox's default, Pending) and "Assign to" (Me): set when the caller names them, as a person
