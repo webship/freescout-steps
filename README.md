@@ -240,6 +240,10 @@ that cannot fail proves nothing.
 The logo is FreeScout's own, as its pages show it (`public/img/logo-300.png` of FreeScout's source). It names the
 platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`). FreeScout itself is AGPL-3.0: the pack carries none of its code (the build fetches it at its
