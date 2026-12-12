@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/freescout-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for FreeScout, the open-source help desk and shared mailbox, a pack for webship-js (Playwright and Cucumber): logging in and its refusal, a mailbox's folders, one conversation (its replies, notes, status and assignee), a new conversation, the search, and what a user without access to a mailbox may not see. Test content is made through the site's own pages and removed with FreeScout's own Delete.",
   "main": "tests/step-definitions/freescout-helpers.js",
   "files": [
