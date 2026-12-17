@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/freescout-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/freescout-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/freescout-steps) · [GitHub](https://github.com/webship/freescout-steps) · [Issues](https://github.com/webship/freescout-steps/issues) · [Releases](https://github.com/webship/freescout-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/freescout-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing FreeScout, the open-source help desk and shared mailbox, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what the users of a help desk do:
@@ -126,6 +130,16 @@ npx cucumber-js tests/features/conversations.feature     # one feature
 CUCUMBER_TAGS=@permissions npx cucumber-js               # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/freescout-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-freescout`](https://webship.co/docs/webship-workspace/1.0.x/plugins/freescout) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-freescout#install).
+
 ## Steps
 
 ### Test content
@@ -201,6 +215,18 @@ Scenario: A conversation of a mailbox the user does not work
 - **The site refuses a conversation with status 403**, which the browser's log reports as an error: a scenario that
   asserts a refusal has `@js-off`.
 - **FreeScout's core has no customer login** (its customer portal is a paid module): customers write in by email.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of FreeScout (the build makes them with its own tools).
+
+| User | Role in FreeScout | What they can do |
+| --- | --- | --- |
+| `owner` | Administrator | Every mailbox, settings |
+| `developer` | User (mailbox Support) | Works Support conversations |
+| `sales` | User (mailbox Sales) | Works Sales conversations |
+
+Roles as FreeScout documents them: https://github.com/freescout-help-desk/freescout/wiki/FAQ
 
 ## Test users
 
